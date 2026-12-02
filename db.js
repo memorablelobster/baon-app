@@ -64,3 +64,17 @@ return row ? row.value : fallback;
 export const setSetting = (key, value) =>
 
 run('settings', 'readwrite', (s) => s.put({ key, value }));
+
+/* ---------- expenses (FR-02) ---------- */
+
+export const addExpense = (expense) =>
+
+run('expenses', 'readwrite', (s) => s.put({
+
+id: crypto.randomUUID(), createdAt: Date.now(), ...expense,
+
+}));
+
+export const getAllExpenses = () =>
+
+run('expenses', 'readonly', (s) => s.index('by-date').getAll());
