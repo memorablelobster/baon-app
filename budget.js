@@ -2,6 +2,24 @@
 
 /** Format a number as Philippine peso, e.g. "₱1,250.00". */
 
+/** Expense categories shown in the app. */
+
+export const CATEGORIES = [
+
+{ id: 'food', label: 'Food', emoji: '🍚' },
+
+{ id: 'transpo', label: 'Transpo', emoji: '🛺' },
+
+{ id: 'school', label: 'School', emoji: '📚' },
+
+{ id: 'load', label: 'Load/Data', emoji: '📶' },
+
+{ id: 'fun', label: 'Gimik', emoji: '🎮' },
+
+{ id: 'others', label: 'Others', emoji: '🧾' },
+
+];
+
 export function peso(n) {
 
 return new Intl.NumberFormat('en-PH', {
@@ -31,5 +49,33 @@ export function fromISODate(s) {
 const [y, m, d] = s.split('-').map(Number);
 
 return new Date(y, m - 1, d);
+
+}
+
+/** Validate a new expense. Returns error messages (empty = valid). */
+
+export function validateExpense(e) {
+
+const errors = [];
+
+const amount = Number(e.amount);
+
+if (!Number.isFinite(amount) || amount <= 0)
+
+errors.push('Amount must be greater than 0.');
+
+if (amount > 1_000_000)
+
+errors.push('Amount looks too large.');
+
+if (!CATEGORIES.some((c) => c.id === e.category))
+
+errors.push('Pick a category.');
+
+if (!/^\d{4}-\d{2}-\d{2}$/.test(e.date ?? ''))
+
+errors.push('Pick a valid date.');
+
+return errors;
 
 }
